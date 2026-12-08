@@ -23,7 +23,15 @@ See [USAGE.md](USAGE.md) for detailed usage and [docs/requirements.md](docs/requ
 
 ## Installation
 
-[APM](https://microsoft.github.io/apm/getting-started/installation/) is required. The APM package includes a prebuilt CLI for macOS on Apple silicon, so a Go toolchain is not required.
+[APM](https://microsoft.github.io/apm/getting-started/installation/) **0.24.0 or later** is required. The APM package includes a prebuilt CLI for macOS on Apple silicon, so a Go toolchain is not required.
+
+Check the version before installing:
+
+```bash
+apm --version
+```
+
+Earlier versions ignore the per-dependency `targets:` in `apm.yml` and merge every hook into every target's configuration. Both the `--provider claude` and `--provider codex` SessionStart hooks then land in both `~/.claude/settings.json` and `~/.codex/hooks.json`, so each session start asks twice to attach to a Task. See [issue #3](https://github.com/tsuyukimakoto/everes/issues/3).
 
 One command installs the CLI, shared Skill, and SessionStart hooks for Claude Code and Codex from the same release tag:
 
@@ -206,8 +214,16 @@ conversationが長くなって新しいsessionへ引き継いでも、Taskは変
 
 ## 導入
 
-apmが必要です。CLIはdarwin/arm64向けのprebuilt binaryとしてAPMパッケージに同梱されるため、Go toolchainは不要です。
+apm **0.24.0以降** が必要です。CLIはdarwin/arm64向けのprebuilt binaryとしてAPMパッケージに同梱されるため、Go toolchainは不要です。
 apmがない場合は、先に[APM公式の導入手順](https://microsoft.github.io/apm/getting-started/installation/)でインストールしてください。
+
+インストール前にバージョンを確認します。
+
+```bash
+apm --version
+```
+
+古いバージョンは `apm.yml` の依存ごとの `targets:` を無視し、すべてのhookをすべてのtargetの設定へマージします。すると `--provider claude` と `--provider codex` のSessionStart hookの両方が `~/.claude/settings.json` と `~/.codex/hooks.json` に入り、session開始ごとにTaskへの紐づけ依頼が2回出ます。[issue #3](https://github.com/tsuyukimakoto/everes/issues/3) を参照してください。
 
 CLI本体と、Claude Code / Codex用のSkillとhookを同じrelease tagから一括でインストールします。
 
